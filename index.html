@@ -39,16 +39,7 @@
 </head>
 <body>
   <h2>BlenderAssets</h2>
-
-  <div class="model">
-    <img src="images/Scifi laser turret.jpg" alt="Asset Preview">
-    <h3>Futuristic Sci-Fi Laser Turret</h3>
-    <p>High-quality Blender model of a futuristic sci-fi laser turret. Perfect for game development.</p>
-    <a class="button" href="#" onclick="showAdThenDownload(this); return false;" 
-       data-url="https://drive.google.com/drive/folders/16ljckeve89HHFfRQF1_dKml6h_Al9-Eb?usp=drive_link">
-      Watch Ad to Download
-    </a>
-  </div>
+  <div id="models"></div>
 
   <script>
     const tg = window.Telegram.WebApp;
@@ -59,16 +50,33 @@
       const url = btn.getAttribute('data-url');
       if (typeof show_12472851 === 'function') {
         show_12472851()
-          .then(() => {
-            window.open(url, '_blank');
-          })
-          .catch(() => {
-            window.open(url, '_blank');
-          });
+          .then(() => window.open(url, '_blank'))
+          .catch(() => window.open(url, '_blank'));
       } else {
         window.open(url, '_blank');
       }
     }
+
+    // Load models from JSON
+    fetch('models.json')
+      .then(res => res.json())
+      .then(models => {
+        const container = document.getElementById('models');
+        models.forEach(model => {
+          const div = document.createElement('div');
+          div.className = 'model';
+          div.innerHTML = `
+            <img src="${model.image}" alt="${model.title}">
+            <h3>${model.title}</h3>
+            <p>${model.description}</p>
+            <a class="button" href="#" onclick="showAdThenDownload(this); return false;" data-url="${model.download}">
+              Watch Ad to Download
+            </a>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => console.error('Failed to load models:', err));
   </script>
 </body>
 </html>
