@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlenderAssets</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: var(--tg-theme-bg-color, #fff);
+      color: var(--tg-theme-text-color, #000);
+    }
+    .model {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    a.button {
+      display: block;
+      text-align: center;
+      background: var(--tg-theme-button-color, #0088cc);
+      color: var(--tg-theme-button-text-color, #fff);
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>MyBlenderAssets</h2>
+
+  <!-- 每个模型复制这一整块修改即可 -->
+  <div class="model">
+    <img src="https://t.me/Blender3dscenes/203" alt="模型预览">
+    <h3>Sneakers</h3>
+    <p>简单描述</p>
+    <a class="button" href="https://drive.google.com/file/d/1CJKGzVq1oXJc37ja-5l46sbXb8V1MPKX/view?usp=drive_link" target="_blank">下载模型</a>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+  </script>
+</body>
+</html>
