@@ -40,18 +40,35 @@
 <body>
   <h2>MyBlenderAssets</h2>
 
-  <!-- 每个模型复制这一整块修改即可 -->
   <div class="model">
     <img src="images/Scifi laser turret.jpg" alt="Asset Preview">
     <h3>Futuristics cifi laser turret</h3>
     <p>Futuristics cifi laser turret Blender model，perfect for Game Dev</p>
-    <a class="button" href="https://drive.google.com/file/d/1z4zfltjHAJGZlQNBcQe1v4oWFvd20rYa/view?usp=drive_link" target="_blank">Download Asset</a>
+    <a class="button" href="#" onclick="showAdThenDownload(this); return false;" 
+       data-url="https://drive.google.com/file/d/1z4zfltjHAJGZlQNBcQe1v4oWFvd20rYa/view?usp=drive_link">
+      看广告后下载
+    </a>
   </div>
 
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
+
+    function showAdThenDownload(btn) {
+      const url = btn.getAttribute('data-url');
+      if (typeof show_12472851 === 'function') {
+        show_12472851()
+          .then(() => {
+            window.open(url, '_blank');
+          })
+          .catch(() => {
+            window.open(url, '_blank');
+          });
+      } else {
+        window.open(url, '_blank');
+      }
+    }
   </script>
 </body>
 </html>
