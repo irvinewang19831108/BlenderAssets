@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Futuristic Sci-Fi Laser Turret",
+    "description": "High-quality Blender model of a futuristic sci-fi laser turret. Perfect for game development.",
+    "image": "images/Scifi laser turret.jpg",
+    "download": "https://drive.google.com/file/d/xxxxx/view",
+    "category": "Sci-Fi"
+  },
+  {
+    "title": "Another Model",
+    "description": "Description here",
+    "image": "images/another.jpg",
+    "download": "https://drive.google.com/file/d/yyyyy/view",
+    "category": "Characters"
+  }
+]
